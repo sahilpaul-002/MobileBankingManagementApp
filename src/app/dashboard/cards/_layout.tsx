@@ -1,5 +1,5 @@
-import { Slot } from 'expo-router';
+import CardsLayout from '@/layouts/CardsLayout';
 
-export default function CardsLayout() {
-  return <Slot />;
+export default function CardsRootLayout() {
+  return <CardsLayout />;
 }

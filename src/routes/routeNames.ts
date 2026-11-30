@@ -41,6 +41,7 @@ export const ROUTE_NAMES = {
     INDEX: "/dashboard/cards",
     MANAGE_CARDS: "/dashboard/cards/manageCards",
     MANAGE_CARD_DETAILS: "/dashboard/cards/manageCards/[id]",
+    CARDHOLDERS: "/dashboard/cards/cardholders",
   },
 
   USER: {

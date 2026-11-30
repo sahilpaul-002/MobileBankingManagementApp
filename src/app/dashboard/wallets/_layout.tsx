@@ -1,5 +1,5 @@
-import { Slot } from 'expo-router';
+import WalletsLayout from '@/layouts/WalletsLayout';
 
-export default function WalletsLayout() {
-  return <Slot />;
+export default function WalletsRootLayout() {
+  return <WalletsLayout />;
 }
