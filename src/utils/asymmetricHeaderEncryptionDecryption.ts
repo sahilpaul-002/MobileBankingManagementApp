@@ -7,8 +7,13 @@ import type { decryptionFailedJson, decryptionSuccessJson } from "../types/decry
 const KEY_SIZE = 2048; // or 4096
 
 export const getHeaderAsymmetricKeyPair = (req: Request) => {
+    const session = req.session;
+    if (!session) {
+        throw new Error("Session not available");
+    }
+
     // Check if keys present in the session
-    if (!req.session.headerKeys?.privateKey || !req.session.headerKeys?.publicKey) {
+    if (!session.headerKeys?.privateKey || !session.headerKeys?.publicKey) {
         const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", {
             modulusLength: KEY_SIZE,
             publicKeyEncoding: {
@@ -22,8 +27,8 @@ export const getHeaderAsymmetricKeyPair = (req: Request) => {
         });
 
         // store inside session
-        req.session.headerKeys = {
-            ...req.session.headerKeys,
+        session.headerKeys = {
+            ...session.headerKeys,
             publicKey: publicKey,
             privateKey: privateKey
         }
@@ -40,14 +45,14 @@ export const getHeaderAsymmetricKeyPair = (req: Request) => {
     return {
         status: "Success",
         message: "Headers encryption keys already exist in this session",
-        publicKey: req.session.headerKeys.publicKey,
-        privateKey: req.session.headerKeys.privateKey
+        publicKey: session.headerKeys.publicKey,
+        privateKey: session.headerKeys.privateKey
     };
 }
 
 export const headerAsymmetricDecryptionMsg = (req: Request, ciphertextBase64: string): decryptionSuccessJson | decryptionFailedJson => {
     // Get Private Key from session
-    const privateKey: string | undefined = req.session.headerKeys?.privateKey;
+    const privateKey: string | undefined = req.session?.headerKeys?.privateKey;
 
     // Cehck Private Key exist in session
     if (!privateKey) {

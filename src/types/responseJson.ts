@@ -1,5 +1,4 @@
 import type { RedisClientType } from "redis";
-import type { RedisStore } from "connect-redis";
 
 // Base Response JSON Type
 export interface baseResponseTypes {
@@ -37,10 +36,4 @@ export interface successResponseJson extends baseResponseTypes, responseData {
 export interface successResponseJsonRedisCLient extends baseResponseTypes {
     status: "SUCCESS",
     client: RedisClientType
-}
-
-// Success Response JSON Type for Redis Store
-export interface successResponseJsonRedisStore extends baseResponseTypes {
-    status: "SUCCESS",
-    store: RedisStore
 }

@@ -7,8 +7,13 @@ import type { decryptionFailedJson, decryptionSuccessJson } from "../types/decry
 const KEY_SIZE = 2048; // or 4096
 
 export const getAsymmetricKeyPair = (req: Request) => {
+    const session = req.session;
+    if (!session) {
+        throw new Error("Session is not initialized");
+    }
+
     // Check if keys present in the session
-    if (!req.session.privateKey || !req.session.publicKey) {
+    if (!session.privateKey || !session.publicKey) {
         const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", {
             modulusLength: KEY_SIZE,
             publicKeyEncoding: {
@@ -22,8 +27,8 @@ export const getAsymmetricKeyPair = (req: Request) => {
         });
 
         // store inside session
-        req.session.publicKey = publicKey;
-        req.session.privateKey = privateKey;
+        session.publicKey = publicKey;
+        session.privateKey = privateKey;
 
         return {
             status: "SUCCESS",
@@ -37,14 +42,19 @@ export const getAsymmetricKeyPair = (req: Request) => {
     return {
         status: "SUCCESS",
         message: "Keys already exist in this session",
-        publicKey: req.session.publicKey,
-        privateKey: req.session.privateKey
+        publicKey: session.publicKey,
+        privateKey: session.privateKey
     };
 }
 
 export const asymmetricDecryptionMsg = (req: Request, ciphertextBase64: string): decryptionSuccessJson | decryptionFailedJson => {
+    const session = req.session;
+    if (!session) {
+        return { status: "NOT_FOUND", message: "Session is not initialized" };
+    }
+
     // Get Private Key from session
-    const privateKey: string | undefined = req.session.privateKey;
+    const privateKey: string | undefined = session.privateKey;
 
     // Cehck Private Key exist in session
     if (!privateKey) {

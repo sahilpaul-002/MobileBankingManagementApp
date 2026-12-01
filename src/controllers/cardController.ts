@@ -223,7 +223,7 @@ export const mailCardSensetiveDetails = async (req: Request<{ id?: string }>, re
 
         // Generate email template
         const userName = getCardDetailsResponseData?.fullName || "User"
-        const dashboardName = req.session.sessiondata?.dashboardName || "BMA"
+        const dashboardName = requestSession?.sessiondata?.dashboardName || "BMA"
         const cardNumber = getCardDetailsResponseData?.cardDetails?.card_number
         const cardStatus = getCardDetailsResponseData?.cardDetails?.card_status
         const cardCvv = getCardDetailsResponseData?.cardDetails?.cvv
