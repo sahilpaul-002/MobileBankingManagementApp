@@ -44,7 +44,7 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "jsEngine": "hermes",
+    // "jsEngine": "hermes",
     "extra": {
       "router": {},
       "eas": {
