@@ -47,7 +47,7 @@ const signInFormValidationSchema = z.object({
 type SigninFormData = z.infer<typeof signInFormValidationSchema>;
 
 const DEMO_CREDENTIALS = [
-  { label: 'Email', value: 'bmatest01@yopmail.com' },
+  { label: 'Email', value: 'bmatest011@yopmail.com' },
   { label: 'Password', value: 'W@llet123' },
 ];
 
