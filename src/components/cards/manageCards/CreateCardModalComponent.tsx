@@ -3,7 +3,7 @@ import { useAppSelector } from '@/redux/hooks/reduxHooks';
 import { selectCardholderId, selectEmail } from '@/redux/slice/user/userSlice';
 import { ArrowLeft, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, View } from 'react-native';
 
 interface CreateCardModalComponentProps {
     isOpen: boolean;
@@ -30,7 +30,10 @@ export default function CreateCardModalComponent({
             visible={isOpen}
             onRequestClose={handleClose}
         >
-            <View className="flex-1 bg-black/60 justify-end">
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                className="flex-1 bg-black/60 justify-end"
+            >
                 <Pressable
                     className="flex-1"
                     onPress={handleClose}
@@ -38,7 +41,7 @@ export default function CreateCardModalComponent({
                     accessibilityLabel="Close create card modal"
                 />
 
-                <View className="w-full h-[90%] rounded-t-3xl border-t border-[var(--color-line)] bg-[var(--color-app-surface)] shadow-2xl pb-6">
+                <View className="w-full h-[90%] rounded-t-3xl border-t border-[var(--color-line)] bg-[var(--color-app-surface)] shadow-2xl overflow-hidden pb-safe-offset-4">
                     {/* Header */}
                     <View className="flex-row items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-app-subtle)] rounded-t-3xl px-6 py-4">
                         <View className="flex-row items-center gap-2.5 flex-1 mr-2">
@@ -84,7 +87,7 @@ export default function CreateCardModalComponent({
                         onSuccess={handleClose}
                     />
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Modal>
     );
 }

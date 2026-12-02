@@ -40,7 +40,7 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { z } from 'zod';
 import CardholderCardsSectionComponent from './CardholderCardsSectionComponent';
@@ -257,7 +257,7 @@ function LoadCardholderWalletFormContent({
             bottomOffset={60}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
-            className="px-6 py-5"
+            className="flex-1 px-6 py-5"
             contentContainerStyle={{ paddingBottom: 32 }}
             showsVerticalScrollIndicator={false}
         >
@@ -324,7 +324,7 @@ function LoadCardholderWalletFormContent({
                 />
 
                 {/* Actions */}
-                <View className="mt-2 flex-row items-center gap-3 pt-4 border-t border-[var(--color-line)]">
+                <View className="mt-2 flex-row items-center gap-3 pt-4 pb-2 border-t border-[var(--color-line)]">
                     <View className="flex-1">
                         <CustomButtonComponent
                             id="loadCardholderWallet-cancel-btn"
@@ -496,7 +496,10 @@ export default function CardholderDetailsModalComponent({
             visible={isOpen}
             onRequestClose={handleClose}
         >
-            <View className="flex-1 bg-black/60 justify-end">
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                className="flex-1 bg-black/60 justify-end"
+            >
                 <Pressable
                     className="flex-1"
                     onPress={handleClose}
@@ -504,7 +507,7 @@ export default function CardholderDetailsModalComponent({
                     accessibilityLabel="Close cardholder details modal"
                 />
 
-                <View className="w-full h-[92%] rounded-t-3xl border-t border-[var(--color-line)] bg-[var(--color-app-surface)] shadow-2xl pb-6">
+                <View className="w-full h-[92%] rounded-t-3xl border-t border-[var(--color-line)] bg-[var(--color-app-surface)] shadow-2xl overflow-hidden pb-safe-offset-4">
                     {/* Header */}
                     <View className="flex-row items-center justify-between border-b border-[var(--color-line)] bg-[var(--color-app-subtle)] rounded-t-3xl px-6 py-4">
                         <View className="flex-row items-center gap-2.5 flex-1 mr-2">
@@ -671,7 +674,7 @@ export default function CardholderDetailsModalComponent({
                             {/* Footer Actions */}
                             {isWalletCardCreationAllowed ? (
                                 isWalletsDetailsNotFound ? (
-                                    <View className="px-6 pt-3 border-t border-[var(--color-line)] bg-[var(--color-app-subtle)]">
+                                    <View className="px-6 py-3 border-t border-[var(--color-line)] bg-[var(--color-app-subtle)]">
                                         <CustomButtonComponent
                                             id="cardholderDetails-createWallet-btn"
                                             label="Create Wallet"
@@ -682,7 +685,7 @@ export default function CardholderDetailsModalComponent({
                                         />
                                     </View>
                                 ) : usdWallet ? (
-                                    <View className="px-6 pt-3 border-t border-[var(--color-line)] bg-[var(--color-app-subtle)] flex-row items-center gap-3">
+                                    <View className="px-6 py-3 border-t border-[var(--color-line)] bg-[var(--color-app-subtle)] flex-row items-center gap-3">
                                         <View className="flex-1">
                                             <CustomButtonComponent
                                                 id="cardholderDetails-loadWallet-btn"
@@ -718,7 +721,7 @@ export default function CardholderDetailsModalComponent({
                         </>
                     )}
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Modal>
     );
 }

@@ -133,7 +133,7 @@ export function MerchantCategoriesPickerView({
             </ScrollView>
 
             {/* Footer */}
-            <View className="px-6 pt-3 border-t border-[var(--color-line)] flex-row items-center justify-between gap-2">
+            <View className="px-6 py-3 border-t border-[var(--color-line)] flex-row items-center justify-between gap-2">
                 <Pressable
                     testID="merchantCategoriesModal-clear-btn"
                     onPress={() => onApply([])}

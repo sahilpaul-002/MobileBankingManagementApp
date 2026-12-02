@@ -182,7 +182,7 @@ export default function CreateCardFormContent({
             bottomOffset={60}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
-            className="px-6 py-4"
+            className="flex-1 px-6 py-4"
             contentContainerStyle={{ paddingBottom: 32 }}
             showsVerticalScrollIndicator={false}
         >
@@ -274,7 +274,7 @@ export default function CreateCardFormContent({
                 />
 
                 {/* Footer Actions */}
-                <View className="mt-2 flex-row items-center gap-3 pt-4 border-t border-[var(--color-line)]">
+                <View className="mt-2 flex-row items-center gap-3 pt-4 pb-2 border-t border-[var(--color-line)]">
                     <View className="flex-1">
                         <CustomButtonComponent
                             id="createCard-cancel-btn"
